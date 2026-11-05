@@ -1,32 +1,32 @@
 # TrayBin
 
-Корзина Windows в системном трее — замена MiniBin. Один exe на ~90 КБ, без установки и зависимостей.
+The Windows Recycle Bin in the system tray — a MiniBin replacement. A single ~90 KB exe, no installation, no dependencies.
 
-- значок пустой / полной корзины, подсказка с количеством и размером
-- двойной клик — открыть корзину (или очистить, настраивается)
-- правый клик — открыть, очистить, настройки
-- может спрятать корзину с рабочего стола и запускаться вместе с Windows
+- empty / full bin icon, tooltip showing item count and total size
+- double-click — open the Recycle Bin (or empty it, configurable)
+- right-click — open, empty, settings
+- can hide the Recycle Bin from the desktop and start with Windows
 
-## Установка
+## Installation
 
-1. Скачай `TrayBin.exe` со страницы [Releases](https://github.com/NellleT/TrayBin/releases/latest).
-2. Положи его в постоянную папку, например `C:\Programs\TrayBin\`, и запусти.
-   Если появится «Система Windows защитила ваш компьютер» — нажми «Подробнее» → «Выполнить в любом случае» (exe не подписан).
-3. Перетащи значок из-под стрелки `^` в трее на панель задач.
-4. Правый клик по значку → «Настройки» → включи «Запускать вместе с Windows» и сними «Корзина на рабочем столе».
+1. Download `TrayBin.exe` from the [Releases](https://github.com/NellleT/TrayBin/releases/latest) page.
+2. Put it in a permanent folder, e.g. `C:\Programs\TrayBin\`, and run it.
+   If you see "Windows protected your PC", click "More info" → "Run anyway" (the exe is not signed).
+3. Drag the icon from under the `^` arrow in the tray onto the taskbar.
+4. Right-click the icon → "Settings" («Настройки») → turn on "Start with Windows" («Запускать вместе с Windows») and uncheck "Recycle Bin on desktop" («Корзина на рабочем столе»).
 
-Нужна Windows 10 или 11 — нужный .NET Framework 4.8 там уже есть.
+Requires Windows 10 or 11 — the required .NET Framework 4.8 is already included.
 
-Свои иконки: положи `empty.ico` и `full.ico` в папку `icons` рядом с exe и выбери их в настройках.
+Custom icons: put `empty.ico` and `full.ico` in an `icons` folder next to the exe and select them in the settings.
 
-## Сборка из исходников
+## Building from source
 
 ```
 powershell -ExecutionPolicy Bypass -File build.ps1
 ```
 
-Готовый exe появится в `bin\`.
+The built exe will appear in `bin\`.
 
-## Лицензия
+## License
 
 [MIT](LICENSE)
