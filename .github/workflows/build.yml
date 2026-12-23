@@ -1,0 +1,37 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # GitHub-hosted runner: SignPath only signs files built on one.
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Windows PowerShell 5.1, not pwsh: build.ps1 needs the .NET Framework compiler.
+      - name: Build TrayBin.exe
+        shell: powershell
+        run: .\build.ps1
+
+      # SignPath enforces these attributes on every signed file.
+      - name: Check file metadata
+        shell: powershell
+        run: |
+          $info = (Get-Item bin\TrayBin.exe).VersionInfo
+          "$($info.ProductName) $($info.ProductVersion)"
+          if ($info.ProductName -ne 'TrayBin' -or -not $info.ProductVersion) { throw 'Wrong product name or version' }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: TrayBin
+          path: bin/TrayBin.exe
+          if-no-files-found: error
